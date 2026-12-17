@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -44,7 +45,7 @@ class HomeActivity : ComponentActivity() {
         findViewById<View>(R.id.home_settings).apply {
             setOnClickListener { Toast.makeText(context, R.string.home_settings_hint, Toast.LENGTH_LONG).show() }
             setOnLongClickListener {
-                Launchers.openSettings(context)
+                showAdminMenu(it)
                 true
             }
         }
@@ -52,6 +53,21 @@ class HomeActivity : ComponentActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = Unit
         })
+    }
+
+    /** For the relative: the way to the settings and to every other app, e.g. the store. */
+    private fun showAdminMenu(anchor: View) {
+        PopupMenu(this, anchor).apply {
+            menu.add(R.string.home_settings).setOnMenuItemClickListener {
+                Launchers.openSettings(this@HomeActivity)
+                true
+            }
+            menu.add(R.string.settings_all_apps).setOnMenuItemClickListener {
+                startActivity(Intent(this@HomeActivity, AppsActivity::class.java))
+                true
+            }
+            show()
+        }
     }
 
     override fun onStart() {

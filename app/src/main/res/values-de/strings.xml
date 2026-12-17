@@ -99,7 +99,7 @@
     <string name="home_phone">Telefon</string>
     <string name="home_photos">Fotos</string>
     <string name="home_settings">Einstellungen</string>
-    <string name="home_settings_hint">Für die Einstellungen lange drücken</string>
+    <string name="home_settings_hint">Lange drücken für Einstellungen und alle Apps</string>
     <string name="settings_home">Startbildschirm</string>
     <string name="settings_home_hint">Als Startbildschirm zeigt Grandma\'s Helper die vier Widgets und drei große App-Tasten an festen Plätzen. Nichts kann versehentlich verschoben oder gelöscht werden. Zurück hierher: lange auf das Zahnrad unten rechts auf dem Startbildschirm drücken.</string>
     <string name="settings_home_default">Grandma\'s Helper als Startbildschirm</string>
@@ -117,4 +117,8 @@
     <string name="settings_help_app_choose">Auswählen</string>
     <string name="settings_help_app_hint">Google Meet zeigt nur den Bildschirm. Um das Tablet aus der Ferne zu bedienen, eine Fernwartungs-App installieren und hier auswählen; die Hilfe-Taste öffnet dann diese App.</string>
     <string name="toast_no_help_app">Die App für die Hilfe kann nicht geöffnet werden</string>
+    <string name="settings_help_call">Zuerst die Hilfsperson anrufen, dann die App öffnen</string>
+    <string name="settings_helper_phone">Telefonnummer der Hilfsperson (optional)</string>
+    <string name="settings_helper_phone_used">Die Hilfe-Taste ruft %1$s an</string>
+    <string name="settings_helper_phone_missing">Keine Nummer: eine eintragen oder der Hilfsperson den Namen einer Familienkarte geben</string>
 </resources>

@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
+import com.zappingseb.grandmashelper.actions.Launchers
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.lazy.LazyColumn
@@ -355,6 +356,29 @@ class SettingsActivity : ComponentActivity() {
             FilledTonalButton(onClick = { choosing = true }) { Text(stringResource(R.string.settings_help_app_choose)) }
         }
         Text(stringResource(R.string.settings_help_app_hint), style = MaterialTheme.typography.bodyMedium)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                stringResource(R.string.settings_help_call),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(checked = settings.helpCall, onCheckedChange = { change(settings.copy(helpCall = it)) })
+        }
+        OutlinedTextField(
+            value = settings.helperPhone,
+            onValueChange = { change(settings.copy(helperPhone = it)) },
+            label = { Text(stringResource(R.string.settings_helper_phone)) },
+            supportingText = {
+                val number = Launchers.helpCallNumber(settings.copy(helpCall = true))
+                Text(
+                    if (number == null) stringResource(R.string.settings_helper_phone_missing)
+                    else stringResource(R.string.settings_helper_phone_used, number),
+                )
+            },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+            modifier = Modifier.fillMaxWidth(),
+        )
         if (!choosing) return
         val apps = remember { installedApps() }
         AlertDialog(

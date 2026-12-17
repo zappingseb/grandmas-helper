@@ -5,11 +5,15 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.widget.Toast
 import com.zappingseb.grandmashelper.R
 import com.zappingseb.grandmashelper.core.HelpTarget
+import com.zappingseb.grandmashelper.core.HelperPhone
 import com.zappingseb.grandmashelper.core.NotificationFilter
 import com.zappingseb.grandmashelper.core.PhoneNumbers
 import com.zappingseb.grandmashelper.data.FamilyContact
@@ -20,6 +24,9 @@ import com.zappingseb.grandmashelper.settings.SettingsActivity
 object Launchers {
     private const val TAG = "Launchers"
     const val MEET_PACKAGE = "com.google.android.apps.tachyon"
+
+    /** Time for the call screen to appear before the remote-support app is put in front of it. */
+    private const val HELP_APP_DELAY_MS = 4000L
 
     fun isInstalled(context: Context, packageName: String): Boolean = try {
         context.packageManager.getPackageInfo(packageName, 0)
@@ -33,8 +40,10 @@ object Launchers {
         NotificationFilter.MESSENGER_PACKAGES.firstOrNull { isInstalled(context, it) }
 
     /** Starts a normal cellular call; opens the dialer when the phone permission is missing. */
-    fun call(context: Context, contact: FamilyContact) {
-        val uri = Uri.fromParts("tel", contact.phone, null)
+    fun call(context: Context, contact: FamilyContact) = call(context, contact.phone)
+
+    fun call(context: Context, phone: String) {
+        val uri = Uri.fromParts("tel", phone, null)
         val granted = context.checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
         if (granted) {
             try {
@@ -95,10 +104,37 @@ object Launchers {
     /** Opens the remote-support app or the helper's Google Meet link, or the settings when none is set. */
     fun openHelp(context: Context, settings: Settings) {
         when (val target = helpTarget(context, settings)) {
-            is HelpTarget.App -> openApp(context, target.packageName)
+            is HelpTarget.App -> callThenOpenApp(context, settings, target.packageName)
             is HelpTarget.Meet -> openMeet(context, target.link)
             HelpTarget.None -> openSettings(context)
         }
+    }
+
+    /** The number the help button calls first, `null` when that is switched off or no number is known. */
+    fun helpCallNumber(settings: Settings): String? {
+        if (!settings.helpCall) return null
+        return HelperPhone.resolve(
+            settings.helperPhone,
+            settings.helperName,
+            settings.contacts.map { it.displayName to it.phone },
+        )
+    }
+
+    /**
+     * Calls the helper so the two can talk, then puts the remote-support app in front of the
+     * call screen. During a call the button only opens the app, it does not call again.
+     */
+    private fun callThenOpenApp(context: Context, settings: Settings, packageName: String) {
+        val number = helpCallNumber(settings)
+        val audio = context.getSystemService(AudioManager::class.java)
+        val inCall = audio?.mode == AudioManager.MODE_IN_CALL || audio?.mode == AudioManager.MODE_IN_COMMUNICATION
+        if (number == null || inCall) {
+            openApp(context, packageName)
+            return
+        }
+        call(context, number)
+        val app = context.applicationContext
+        Handler(Looper.getMainLooper()).postDelayed({ openApp(app, packageName) }, HELP_APP_DELAY_MS)
     }
 
     private fun openApp(context: Context, packageName: String) {

@@ -29,6 +29,10 @@ data class Settings(
     val meetLink: String = "",
     /** Package of the remote-support app the help button opens; empty: the Meet link. */
     val helpApp: String = "",
+    /** Call the helper before the remote-support app opens. */
+    val helpCall: Boolean = true,
+    /** Number for that call; empty: the family card with the helper's name. */
+    val helperPhone: String = "",
     val countryCode: String = PhoneNumbers.DEFAULT_COUNTRY_CODE,
     /** Show the large Back and Home buttons while the accessibility service is on. */
     val navBarEnabled: Boolean = true,
@@ -46,6 +50,8 @@ class SettingsStore(context: Context) {
         helperName = prefs.getString(KEY_HELPER, "").orEmpty(),
         meetLink = prefs.getString(KEY_MEET, "").orEmpty(),
         helpApp = prefs.getString(KEY_HELP_APP, "").orEmpty(),
+        helpCall = prefs.getBoolean(KEY_HELP_CALL, true),
+        helperPhone = prefs.getString(KEY_HELPER_PHONE, "").orEmpty(),
         countryCode = prefs.getString(KEY_CC, null) ?: PhoneNumbers.DEFAULT_COUNTRY_CODE,
         navBarEnabled = prefs.getBoolean(KEY_NAV_BAR, true),
         navBarFallbackHeight = prefs.getInt(KEY_NAV_BAR_FALLBACK, NavBarSizing.DEFAULT_FALLBACK_HEIGHT),
@@ -69,6 +75,8 @@ class SettingsStore(context: Context) {
             .putString(KEY_HELPER, settings.helperName)
             .putString(KEY_MEET, settings.meetLink)
             .putString(KEY_HELP_APP, settings.helpApp)
+            .putBoolean(KEY_HELP_CALL, settings.helpCall)
+            .putString(KEY_HELPER_PHONE, settings.helperPhone)
             .putString(KEY_CC, settings.countryCode)
             .putBoolean(KEY_NAV_BAR, settings.navBarEnabled)
             .putInt(KEY_NAV_BAR_FALLBACK, settings.navBarFallbackHeight)
@@ -112,6 +120,8 @@ class SettingsStore(context: Context) {
         private const val KEY_HELPER = "helperName"
         private const val KEY_MEET = "meetLink"
         private const val KEY_HELP_APP = "helpApp"
+        private const val KEY_HELP_CALL = "helpCall"
+        private const val KEY_HELPER_PHONE = "helperPhone"
         private const val KEY_CC = "countryCode"
         private const val KEY_NAV_BAR = "navBarEnabled"
         private const val KEY_NAV_BAR_FALLBACK = "navBarFallbackHeight"
