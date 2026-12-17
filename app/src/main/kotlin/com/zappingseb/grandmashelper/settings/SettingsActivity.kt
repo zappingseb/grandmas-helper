@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
+import com.zappingseb.grandmashelper.core.HelpTarget
 import com.zappingseb.grandmashelper.actions.Launchers
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
@@ -346,6 +347,7 @@ class SettingsActivity : ComponentActivity() {
         val chosen = settings.helpApp
         val label = when {
             chosen.isEmpty() -> stringResource(R.string.settings_help_app_none)
+            chosen == HelpTarget.CALL_ONLY -> stringResource(R.string.settings_help_app_call)
             else -> appLabel(chosen) ?: stringResource(R.string.settings_help_app_missing, chosen)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -369,7 +371,7 @@ class SettingsActivity : ComponentActivity() {
             onValueChange = { change(settings.copy(helperPhone = it)) },
             label = { Text(stringResource(R.string.settings_helper_phone)) },
             supportingText = {
-                val number = Launchers.helpCallNumber(settings.copy(helpCall = true))
+                val number = Launchers.helperNumber(settings)
                 Text(
                     if (number == null) stringResource(R.string.settings_helper_phone_missing)
                     else stringResource(R.string.settings_helper_phone_used, number),
@@ -393,6 +395,12 @@ class SettingsActivity : ComponentActivity() {
                     item {
                         HelpAppChoice(stringResource(R.string.settings_help_app_none)) {
                             change(settings.copy(helpApp = ""))
+                            choosing = false
+                        }
+                    }
+                    item {
+                        HelpAppChoice(stringResource(R.string.settings_help_app_call)) {
+                            change(settings.copy(helpApp = HelpTarget.CALL_ONLY))
                             choosing = false
                         }
                     }

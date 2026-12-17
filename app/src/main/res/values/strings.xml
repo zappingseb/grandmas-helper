@@ -128,4 +128,5 @@
     <string name="settings_helper_phone">Helper\'s phone number (optional)</string>
     <string name="settings_helper_phone_used">The help button calls %1$s</string>
     <string name="settings_helper_phone_missing">No number: enter one, or give the helper the same name as a family card</string>
+    <string name="settings_help_app_call">Call the helper only (the helper connects on their own, e.g. TeamViewer Host)</string>
 </resources>

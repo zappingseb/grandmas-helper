@@ -99,26 +99,27 @@ object Launchers {
     }
 
     fun helpTarget(context: Context, settings: Settings): HelpTarget =
-        HelpTarget.choose(settings.helpApp, { isInstalled(context, it) }, settings.meetLink)
+        HelpTarget.choose(settings.helpApp, { isInstalled(context, it) }, settings.meetLink, helperNumber(settings))
 
     /** Opens the remote-support app or the helper's Google Meet link, or the settings when none is set. */
     fun openHelp(context: Context, settings: Settings) {
         when (val target = helpTarget(context, settings)) {
             is HelpTarget.App -> callThenOpenApp(context, settings, target.packageName)
             is HelpTarget.Meet -> openMeet(context, target.link)
+            is HelpTarget.Call -> call(context, target.number)
             HelpTarget.None -> openSettings(context)
         }
     }
 
     /** The number the help button calls first, `null` when that is switched off or no number is known. */
-    fun helpCallNumber(settings: Settings): String? {
-        if (!settings.helpCall) return null
-        return HelperPhone.resolve(
-            settings.helperPhone,
-            settings.helperName,
-            settings.contacts.map { it.displayName to it.phone },
-        )
-    }
+    fun helpCallNumber(settings: Settings): String? = if (settings.helpCall) helperNumber(settings) else null
+
+    /** The helper's phone number, `null` when none is known. */
+    fun helperNumber(settings: Settings): String? = HelperPhone.resolve(
+        settings.helperPhone,
+        settings.helperName,
+        settings.contacts.map { it.displayName to it.phone },
+    )
 
     /**
      * Calls the helper so the two can talk, then puts the remote-support app in front of the

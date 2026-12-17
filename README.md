@@ -28,7 +28,7 @@ The UI ships in English and German.
    - grant the Contacts, Phone and Microphone permissions,
    - enable notification access (needed for the messages widget),
    - pick the family contacts and set the short names (these are the names the voice widget listens for),
-   - enter the helper's name and the Google Meet link, or choose a remote-support app for the help button (Google Meet only shows the screen; controlling the tablet needs such an app); with such an app the help button first calls the helper, then opens the app,
+   - enter the helper's name and the Google Meet link, or choose a remote-support app for the help button (Google Meet only shows the screen; controlling the tablet needs such an app); with such an app the help button first calls the helper, then opens the app. With an unattended app such as TeamViewer Host, choose "Call the helper only": the button just calls, and the helper connects on their own,
    - either choose Grandma's Helper as home app (section "Home screen"), or add the four widgets to the existing home screen,
    - for the large Back and Home buttons, switch on "Grandma's Helper – large navigation buttons" in the system's accessibility settings (works best with 3-button navigation).
 

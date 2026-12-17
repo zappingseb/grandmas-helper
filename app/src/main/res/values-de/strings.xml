@@ -121,4 +121,5 @@
     <string name="settings_helper_phone">Telefonnummer der Hilfsperson (optional)</string>
     <string name="settings_helper_phone_used">Die Hilfe-Taste ruft %1$s an</string>
     <string name="settings_helper_phone_missing">Keine Nummer: eine eintragen oder der Hilfsperson den Namen einer Familienkarte geben</string>
+    <string name="settings_help_app_call">Nur die Hilfsperson anrufen (sie verbindet sich selbst, z. B. TeamViewer Host)</string>
 </resources>
