@@ -4,4 +4,9 @@
         <item name="android:colorAccent">#6750A4</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+
+    <style name="Theme.GrandmasHelper.Home" parent="android:Theme.Material.Wallpaper.NoTitleBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>

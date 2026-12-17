@@ -7,6 +7,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
+import com.zappingseb.grandmashelper.home.AppsActivity
+import com.zappingseb.grandmashelper.home.HomeActivity
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
@@ -183,6 +185,7 @@ class SettingsActivity : ComponentActivity() {
                     HelpSection()
                     WhatsAppSection()
                     PermissionSection(tick)
+                    HomeSection(tick)
                     NavSection(tick)
                     WidgetSection(tick)
                 }
@@ -386,6 +389,38 @@ class SettingsActivity : ComponentActivity() {
                     )
                 },
             ) { Text(stringResource(R.string.perm_app_settings)) }
+        }
+    }
+
+    @Composable
+    private fun HomeSection(@Suppress("UNUSED_PARAMETER") tick: Int) {
+        Section(stringResource(R.string.settings_home)) {
+            Text(stringResource(R.string.settings_home_hint), style = MaterialTheme.typography.bodyMedium)
+            StatusRow(
+                label = stringResource(R.string.settings_home_default),
+                ok = HomeActivity.isDefaultHome(this),
+                showButtonWhenOk = true,
+                okText = R.string.settings_home_on,
+                missingText = R.string.settings_home_off,
+                button = stringResource(R.string.settings_home_open),
+            ) {
+                try {
+                    startActivity(Intent(SystemSettings.ACTION_HOME_SETTINGS))
+                } catch (e: ActivityNotFoundException) {
+                    startActivity(Intent(SystemSettings.ACTION_SETTINGS))
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.settings_all_apps), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.settings_all_apps_hint), style = MaterialTheme.typography.bodyMedium)
+                }
+                FilledTonalButton(
+                    onClick = { startActivity(Intent(this@SettingsActivity, AppsActivity::class.java)) },
+                ) {
+                    Text(stringResource(R.string.settings_open))
+                }
+            }
         }
     }
 

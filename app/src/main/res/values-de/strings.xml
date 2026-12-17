@@ -94,4 +94,19 @@
     <string name="settings_nav_open">Bedienungshilfen öffnen</string>
     <string name="settings_nav_show">Tasten „Zurück“ und „Startseite“ anzeigen</string>
     <string name="settings_nav_hint">„%1$s“ in den Bedienungshilfen einschalten. Am besten mit der 3-Tasten-Navigation: Die Tasten decken dann genau die Navigationsleiste des Systems ab. Auf Xiaomi-Geräten Autostart erlauben und die Akkubeschränkungen für diese App aufheben, damit der Dienst nicht beendet wird.</string>
+
+    <!-- Home screen -->
+    <string name="home_phone">Telefon</string>
+    <string name="home_photos">Fotos</string>
+    <string name="home_settings">Einstellungen</string>
+    <string name="home_settings_hint">Für die Einstellungen lange drücken</string>
+    <string name="settings_home">Startbildschirm</string>
+    <string name="settings_home_hint">Als Startbildschirm zeigt Grandma\'s Helper die vier Widgets und drei große App-Tasten an festen Plätzen. Nichts kann versehentlich verschoben oder gelöscht werden. Zurück hierher: lange auf das Zahnrad unten rechts auf dem Startbildschirm drücken.</string>
+    <string name="settings_home_default">Grandma\'s Helper als Startbildschirm</string>
+    <string name="settings_home_on">Ausgewählt</string>
+    <string name="settings_home_off">Nicht ausgewählt</string>
+    <string name="settings_home_open">Start-App wählen</string>
+    <string name="settings_all_apps">Alle Apps</string>
+    <string name="settings_all_apps_hint">Alle installierten Apps, zum Beispiel die Systemeinstellungen.</string>
+    <string name="settings_open">Öffnen</string>
 </resources>

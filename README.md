@@ -12,6 +12,7 @@ Home-screen widgets for a senior's Android tablet (built for a Redmi Pad Pro, po
 | Feature | What it does |
 | --- | --- |
 | Large navigation buttons | An accessibility service draws two large buttons, Back and Home, over the small system navigation bar. It reads no screen content. |
+| Home screen (optional) | Grandma's Helper can be the home app of the tablet. It shows the four widgets and three large buttons (phone, WhatsApp, photos) in fixed places, so nothing can be moved, deleted or swiped away. Press and hold the gear at the bottom right to open the settings; "All apps" in the settings lists every installed app. |
 
 The UI ships in English and German.
 
@@ -28,7 +29,7 @@ The UI ships in English and German.
    - enable notification access (needed for the messages widget),
    - pick the family contacts and set the short names (these are the names the voice widget listens for),
    - enter the helper's name and the Google Meet link,
-   - add the four widgets to the home screen,
+   - either choose Grandma's Helper as home app (section "Home screen"), or add the four widgets to the existing home screen,
    - for the large Back and Home buttons, switch on "Grandma's Helper – large navigation buttons" in the system's accessibility settings (works best with 3-button navigation).
 
 On Xiaomi devices, also allow autostart and disable battery restrictions for the app, otherwise the notification listener and the navigation buttons may be stopped in the background.

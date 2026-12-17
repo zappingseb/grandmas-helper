@@ -74,6 +74,28 @@ object WidgetUpdater {
         }
     }
 
+    enum class Kind { VOICE, HELP, FAMILY, MESSAGES }
+
+    /** Called after every widget update, on any thread; the app's own home screen redraws then. */
+    @Volatile
+    var onChange: (() -> Unit)? = null
+
+    /** The views of one widget for a place of [widthDp] x [heightDp], to show outside a launcher. */
+    fun build(context: Context, kind: Kind, widthDp: Int, heightDp: Int): RemoteViews {
+        val options = Bundle().apply {
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, widthDp)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, widthDp)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, heightDp)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, heightDp)
+        }
+        return when (kind) {
+            Kind.VOICE -> voice(context, options)
+            Kind.HELP -> help(context, options)
+            Kind.FAMILY -> family(context, options)
+            Kind.MESSAGES -> messages(context, options)
+        }
+    }
+
     fun updateAll(context: Context) {
         update(context, VoiceWidgetReceiver::class.java)
         update(context, FamilyWidgetReceiver::class.java)
@@ -84,6 +106,7 @@ object WidgetUpdater {
     fun updateMessages(context: Context) = update(context, MessagesWidgetReceiver::class.java)
 
     fun update(context: Context, provider: Class<out AppWidgetProvider>) {
+        onChange?.invoke()
         val manager = AppWidgetManager.getInstance(context) ?: return
         val ids = manager.getAppWidgetIds(ComponentName(context, provider))
         for (id in ids) {

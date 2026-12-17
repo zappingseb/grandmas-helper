@@ -99,4 +99,21 @@
     <string name="settings_nav_open">Accessibility settings</string>
     <string name="settings_nav_show">Show the Back and Home buttons</string>
     <string name="settings_nav_hint">Switch on “%1$s” in the accessibility settings. Works best with 3-button navigation: the buttons then cover exactly the system navigation bar. On Xiaomi devices, allow autostart and remove the battery restrictions for this app so the service is not stopped.</string>
+
+    <!-- Home screen -->
+    <string name="home_phone">Phone</string>
+    <string name="home_messenger" translatable="false">WhatsApp</string>
+    <string name="home_photos">Photos</string>
+    <string name="home_settings_icon" translatable="false">⚙</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_settings_hint">Press and hold to open the settings</string>
+    <string name="settings_home">Home screen</string>
+    <string name="settings_home_hint">As home screen, Grandma\'s Helper shows the four widgets and three large app buttons in fixed places. Nothing can be moved or deleted by accident. To get back here, press and hold the gear at the bottom right of the home screen.</string>
+    <string name="settings_home_default">Grandma\'s Helper as home screen</string>
+    <string name="settings_home_on">Selected</string>
+    <string name="settings_home_off">Not selected</string>
+    <string name="settings_home_open">Choose home app</string>
+    <string name="settings_all_apps">All apps</string>
+    <string name="settings_all_apps_hint">Every installed app, for example the system settings.</string>
+    <string name="settings_open">Open</string>
 </resources>
