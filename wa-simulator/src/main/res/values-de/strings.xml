@@ -2,7 +2,8 @@
 <resources>
     <string name="banner">Simulator: ein Testwerkzeug, kein echter Messenger. Keine Nachricht verlässt dieses Gerät.</string>
     <string name="clear_all">Alles löschen</string>
-    <string name="no_chats">Noch keine Chats. Tippe auf +, um eine eingehende Nachricht zu simulieren.</string>
+    <string name="no_chats">Noch keine Chats. Tippe auf „%1$s“, um eine eingehende Nachricht zu simulieren.</string>
+    <string name="simulate_button">Neue Testnachricht</string>
     <string name="simulate_title">Eingehende Nachricht simulieren</string>
     <string name="simulate_contacts">Absender aus Kontakten</string>
     <string name="simulate_no_contacts">Keine Kontakte verfügbar (Berechtigung fehlt oder kein Kontakt mit Nummer).</string>

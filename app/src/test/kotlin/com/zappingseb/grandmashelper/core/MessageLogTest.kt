@@ -109,4 +109,33 @@ class MessageLogTest {
         assertEquals(1, WidgetSizes.messageRows(100))
         assertEquals(5, WidgetSizes.messageRows(0))
     }
+
+    @Test fun helpWidgetLayout() {
+        // Every character is about half an em wide, a little more in the medium weight.
+        val measure = WidgetSizes.TextMeasure { text, sp, medium -> text.length * sp * if (medium) 0.52f else 0.5f }
+        fun help(width: Int, height: Int, title: String, subtitle: String, fontScale: Float = 1f) =
+            WidgetSizes.help(width, height, title, subtitle, fontScale, measure)
+        val longTitle = "Hilfe von Helferperson holen"
+        val subtitle = "Helferperson hilft dir aus der Ferne"
+
+        // Wide or unknown width: the designed layout.
+        assertEquals(WidgetSizes.HelpLayout(28, 1, true), help(800, 110, longTitle, subtitle))
+        assertEquals(WidgetSizes.HelpLayout(28, 1, true), help(0, 0, longTitle, subtitle))
+        // Half the tablet width: two lines, smaller type, no cut subtitle.
+        assertEquals(WidgetSizes.HelpLayout(22, 2, false), help(337, 119, longTitle, subtitle))
+        assertEquals(WidgetSizes.HelpLayout(28, 2, false), help(390, 119, "Hilfe von Max holen", "Max hilft dir aus der Ferne"))
+        // Never below the minimum size, even if the title is still too long.
+        assertEquals(WidgetSizes.HelpLayout(22, 2, false), help(250, 119, longTitle, subtitle))
+        // A short title stays on one line; the subtitle needs width and height.
+        assertEquals(WidgetSizes.HelpLayout(28, 1, true), help(337, 119, "Hilfe holen", "Tippen"))
+        assertEquals(WidgetSizes.HelpLayout(28, 1, false), help(337, 119, "Hilfe holen", subtitle))
+        assertEquals(WidgetSizes.HelpLayout(28, 1, false), help(337, 64, "Hilfe holen", "Tippen"))
+        // Two title lines and a subtitle need more height than the bar has with a large font.
+        assertEquals(WidgetSizes.HelpLayout(28, 2, true), help(390, 200, "Hilfe von Max holen", "Tippen"))
+        assertEquals(WidgetSizes.HelpLayout(28, 2, false), help(390, 200, "Hilfe von Maxi holen", "Tippen", fontScale = 1.15f))
+
+        assertEquals(106, WidgetSizes.barHeight(200))
+        assertEquals(119, WidgetSizes.barHeight(119))
+        assertEquals(106, WidgetSizes.barHeight(0))
+    }
 }

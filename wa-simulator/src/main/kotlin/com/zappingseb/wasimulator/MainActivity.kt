@@ -17,6 +17,29 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,8 +51,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -59,7 +80,11 @@ import java.util.Date
 /** Chat list of the simulator, with a dialog to simulate an incoming message. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT))
+        // Transparent bars: the screen's own colors run behind the status and navigation bar.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
         ChatStore.init(this)
         setContent { SimTheme { ChatListScreen() } }
@@ -91,55 +116,69 @@ private fun ChatListScreen() {
                 Text(
                     text = stringResource(R.string.app_name),
                     color = Color.White,
-                    fontSize = 26.sp,
+                    fontSize = 34.sp,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(SimColors.DarkGreen)
                         .statusBarsPadding()
-                        .padding(horizontal = 24.dp, vertical = 18.dp),
+                        .padding(horizontal = 24.dp, vertical = 22.dp),
                 )
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(SimColors.Banner)
-                        .padding(start = 24.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+                        .padding(start = 24.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(R.string.banner),
                         color = SimColors.Text,
-                        fontSize = 16.sp,
+                        fontSize = 20.sp,
+                        lineHeight = 28.sp,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(onClick = { ChatStore.clear(context) }) {
-                        Text(stringResource(R.string.clear_all))
+                    Spacer(Modifier.width(12.dp))
+                    TextButton(onClick = { ChatStore.clear(context) }, modifier = Modifier.heightIn(min = 64.dp)) {
+                        Text(stringResource(R.string.clear_all), fontSize = 22.sp, fontWeight = FontWeight.Medium)
                     }
                 }
             }
         },
         floatingActionButton = {
-            FloatingActionButton(
+            ExtendedFloatingActionButton(
                 onClick = {
                     contacts = Contacts.list(context)
                     showDialog = true
                 },
                 containerColor = SimColors.DarkGreen,
                 contentColor = Color.White,
+                modifier = Modifier.height(84.dp),
             ) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.simulate_title))
+                Spacer(Modifier.width(8.dp))
+                Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(40.dp))
+                Spacer(Modifier.width(12.dp))
+                Text(stringResource(R.string.simulate_button), fontSize = 26.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.width(12.dp))
             }
         },
     ) { padding ->
         if (chats.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(padding).padding(32.dp), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.no_chats), fontSize = 20.sp, color = SimColors.Time)
+                Text(
+                    stringResource(R.string.no_chats, stringResource(R.string.simulate_button)),
+                    fontSize = 28.sp,
+                    lineHeight = 38.sp,
+                    textAlign = TextAlign.Center,
+                    color = SimColors.Time,
+                )
             }
         } else {
-            LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+            // The bottom padding keeps the last chat clear of the button.
+            LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(bottom = 124.dp)) {
                 items(chats.sortedByDescending { it.lastTs }, key = { it.key }) { chat ->
                     ChatRow(chat) { context.startActivity(ChatActivity.intent(context, chat.key)) }
-                    HorizontalDivider()
+                    HorizontalDivider(thickness = 2.dp, color = SimColors.Divider)
                 }
             }
         }
@@ -163,16 +202,20 @@ private fun ChatRow(chat: Chat, onClick: () -> Unit) {
     val last = chat.messages.lastOrNull()
     val unread = chat.unread.size
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 24.dp, vertical = 16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 112.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Avatar(chat.name, chat.key, size = 56.dp, fontSize = 26.sp)
-        Spacer(Modifier.width(16.dp))
+        Avatar(chat.name, chat.key, size = 76.dp, fontSize = 36.sp)
+        Spacer(Modifier.width(20.dp))
         Column(Modifier.weight(1f)) {
-            Text(chat.name, fontSize = 22.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(chat.name, fontSize = 30.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 text = last?.text.orEmpty(),
-                fontSize = 18.sp,
+                fontSize = 24.sp,
                 color = SimColors.Time,
                 fontWeight = if (unread > 0) FontWeight.Bold else FontWeight.Normal,
                 maxLines = 1,
@@ -181,7 +224,7 @@ private fun ChatRow(chat: Chat, onClick: () -> Unit) {
         }
         if (last != null) {
             Spacer(Modifier.width(16.dp))
-            Column(horizontalAlignment = Alignment.End) {
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val day = DayLabels.label(
                     ts = last.ts,
                     now = System.currentTimeMillis(),
@@ -192,16 +235,28 @@ private fun ChatRow(chat: Chat, onClick: () -> Unit) {
                 )
                 Text(
                     text = day.ifEmpty { DateFormat.getTimeFormat(context).format(Date(last.ts)) },
-                    fontSize = 16.sp,
+                    fontSize = 22.sp,
                     color = SimColors.Time,
+                    maxLines = 1,
                 )
                 if (unread > 0) {
-                    Text(unread.toString(), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = SimColors.DarkGreen)
+                    Box(
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 40.dp, minHeight = 40.dp)
+                            .clip(CircleShape)
+                            .background(SimColors.DarkGreen)
+                            .padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(unread.toString(), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    }
                 }
             }
         }
     }
 }
+
+private val DialogText = TextStyle(fontSize = 26.sp, lineHeight = 34.sp, color = SimColors.Text)
 
 @Composable
 private fun SimulateDialog(
@@ -212,62 +267,108 @@ private fun SimulateDialog(
     var name by rememberSaveable { mutableStateOf("") }
     var phone by rememberSaveable { mutableStateOf("") }
     var text by rememberSaveable { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.simulate_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (contacts.isEmpty()) {
-                    Text(stringResource(R.string.simulate_no_contacts))
-                } else {
-                    Text(stringResource(R.string.simulate_contacts), fontWeight = FontWeight.Medium)
-                    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 180.dp)) {
-                        items(contacts) { contact ->
-                            val selected = contact.name == name && contact.phone == phone
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(if (selected) SimColors.Outgoing else Color.Transparent)
-                                    .clickable {
-                                        name = contact.name
-                                        phone = contact.phone
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(
+            shape = RoundedCornerShape(28.dp),
+            color = Color.White,
+            modifier = Modifier
+                .padding(horizontal = 24.dp, vertical = 24.dp)
+                .widthIn(max = 720.dp)
+                .fillMaxWidth()
+                .imePadding(),
+        ) {
+            // Title and buttons stay in place; only the part between them scrolls.
+            Column(Modifier.padding(28.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(
+                    stringResource(R.string.simulate_title),
+                    fontSize = 32.sp,
+                    lineHeight = 40.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = SimColors.Text,
+                )
+                Column(
+                    modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    if (contacts.isEmpty()) {
+                        Text(stringResource(R.string.simulate_no_contacts), style = DialogText)
+                    } else {
+                        Text(stringResource(R.string.simulate_contacts), style = DialogText, fontWeight = FontWeight.Medium)
+                        // A plain column inside the scrolling dialog: every contact is a big row.
+                        Column {
+                            contacts.forEach { contact ->
+                                val selected = contact.name == name && contact.phone == phone
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 80.dp)
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(if (selected) SimColors.Outgoing else Color.Transparent)
+                                        .selectable(selected = selected, role = Role.RadioButton) {
+                                            name = contact.name
+                                            phone = contact.phone
+                                        }
+                                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Avatar(contact.name, contact.name, size = 56.dp, fontSize = 28.sp)
+                                    Spacer(Modifier.width(16.dp))
+                                    Column(Modifier.weight(1f)) {
+                                        Text(
+                                            contact.name,
+                                            fontSize = 28.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            color = SimColors.Text,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                        Text(contact.phone, fontSize = 22.sp, color = SimColors.Time, maxLines = 1)
                                     }
-                                    .padding(horizontal = 8.dp, vertical = 10.dp),
-                            ) {
-                                Text(contact.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Text(contact.phone, color = SimColors.Time)
+                                }
+                                HorizontalDivider(color = SimColors.Divider)
                             }
                         }
                     }
+                    DialogField(name, { name = it }, R.string.simulate_name, singleLine = true)
+                    DialogField(phone, { phone = it }, R.string.simulate_phone, singleLine = true, keyboardType = KeyboardType.Phone)
+                    DialogField(text, { text = it }, R.string.simulate_text, singleLine = false)
                 }
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.simulate_name)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = phone,
-                    onValueChange = { phone = it },
-                    label = { Text(stringResource(R.string.simulate_phone)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { text = it },
-                    label = { Text(stringResource(R.string.simulate_text)) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    OutlinedButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f).heightIn(min = 72.dp),
+                    ) { Text(stringResource(R.string.cancel), fontSize = 26.sp, maxLines = 1) }
+                    Button(
+                        enabled = text.isNotBlank() && (name.isNotBlank() || phone.isNotBlank()),
+                        onClick = { onReceive(name.trim().ifEmpty { phone.trim() }, phone.trim(), text.trim()) },
+                        modifier = Modifier.weight(1f).heightIn(min = 72.dp),
+                    ) { Text(stringResource(R.string.simulate_receive), fontSize = 26.sp, maxLines = 1) }
+                }
             }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = text.isNotBlank() && (name.isNotBlank() || phone.isNotBlank()),
-                onClick = { onReceive(name.trim().ifEmpty { phone.trim() }, phone.trim(), text.trim()) },
-            ) { Text(stringResource(R.string.simulate_receive)) }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
-    )
+        }
+    }
+}
+
+/** A text field with its label above it: a floating label would shrink to a small size. */
+@Composable
+private fun DialogField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: Int,
+    singleLine: Boolean,
+    keyboardType: KeyboardType = KeyboardType.Text,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(label), style = DialogText, fontWeight = FontWeight.Medium)
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            textStyle = DialogText,
+            singleLine = singleLine,
+            minLines = if (singleLine) 1 else 2,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
+        )
+    }
 }

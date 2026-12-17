@@ -7,6 +7,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -74,22 +76,42 @@ object WidgetUpdater {
         val settings = SettingsStore(context).load()
         val name = settings.helperName.trim()
         val ready = MeetLink.isValid(settings.meetLink)
+        val title =
+            if (name.isEmpty()) context.getString(R.string.widget_help_title_generic)
+            else context.getString(R.string.widget_help_title, name)
+        val subtitle = when {
+            !ready -> context.getString(R.string.widget_help_setup)
+            name.isEmpty() -> context.getString(R.string.widget_help_subtitle_generic)
+            else -> context.getString(R.string.widget_help_subtitle, name)
+        }
+        val fontScale = context.resources.configuration.fontScale
+        val layout = WidgetSizes.help(
+            widthDp = widthDp(context, options),
+            heightDp = heightDp(context, options),
+            title = title,
+            subtitle = subtitle,
+            fontScale = fontScale,
+            measure = textMeasure(fontScale),
+        )
         return RemoteViews(context.packageName, R.layout.widget_help).apply {
             limitBarHeight(context, this, options)
-            setTextViewText(
-                R.id.help_title,
-                if (name.isEmpty()) context.getString(R.string.widget_help_title_generic)
-                else context.getString(R.string.widget_help_title, name),
-            )
-            setTextViewText(
-                R.id.help_subtitle,
-                when {
-                    !ready -> context.getString(R.string.widget_help_setup)
-                    name.isEmpty() -> context.getString(R.string.widget_help_subtitle_generic)
-                    else -> context.getString(R.string.widget_help_subtitle, name)
-                },
-            )
+            setTextViewText(R.id.help_title, title)
+            setTextViewTextSize(R.id.help_title, TypedValue.COMPLEX_UNIT_SP, layout.titleSp.toFloat())
+            setInt(R.id.help_title, "setMaxLines", layout.titleLines)
+            setTextViewText(R.id.help_subtitle, subtitle)
+            setViewVisibility(R.id.help_subtitle, if (layout.showSubtitle) View.VISIBLE else View.GONE)
             setOnClickPendingIntent(R.id.widget_root, activity(context, Intent(context, HelpActivity::class.java), "help"))
+        }
+    }
+
+    /** Measures like the widget's TextViews: text size 1 px per dp, so widths come out in dp. */
+    private fun textMeasure(fontScale: Float): WidgetSizes.TextMeasure {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        val medium = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        return WidgetSizes.TextMeasure { text, sp, isMedium ->
+            paint.typeface = if (isMedium) medium else Typeface.DEFAULT
+            paint.textSize = sp * fontScale
+            paint.measureText(text)
         }
     }
 
@@ -211,8 +233,8 @@ object WidgetUpdater {
 
     /** The two bar widgets keep the designed height of 106 dp when the launcher cell is taller. */
     private fun limitBarHeight(context: Context, views: RemoteViews, options: Bundle) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && heightDp(context, options) > 122) {
-            views.setViewLayoutHeight(R.id.widget_root, 106f, TypedValue.COMPLEX_UNIT_DIP)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && WidgetSizes.limitsBarHeight(heightDp(context, options))) {
+            views.setViewLayoutHeight(R.id.widget_root, WidgetSizes.BAR_HEIGHT.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
         }
     }
 
@@ -220,6 +242,14 @@ object WidgetUpdater {
         val portrait = context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
         return options.getInt(
             if (portrait) AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,
+            0,
+        )
+    }
+
+    private fun widthDp(context: Context, options: Bundle): Int {
+        val portrait = context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+        return options.getInt(
+            if (portrait) AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,
             0,
         )
     }

@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -75,7 +76,11 @@ class ChatActivity : ComponentActivity() {
     private var resumed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT))
+        // Transparent bars: the screen's own colors run behind the status and navigation bar.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
         ChatStore.init(this)
         chatKey = savedInstanceState?.getString(EXTRA_KEY) ?: resolve(intent)
@@ -180,7 +185,9 @@ private fun ChatScreen(chat: Chat, onBack: () -> Unit, onSend: (String) -> Unit)
         }
     }
     val listState = rememberLazyListState()
-    LaunchedEffect(items.size) {
+    // Newest message at the bottom: on a new message and while the keyboard slides in or out.
+    val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
+    LaunchedEffect(items.size, keyboard) {
         if (items.isNotEmpty()) listState.scrollToItem(items.lastIndex)
     }
 
@@ -271,10 +278,10 @@ private fun MessageBubble(message: Message) {
             modifier = Modifier.widthIn(max = 560.dp),
         ) {
             Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 14.dp, bottom = 10.dp)) {
-                Text(message.text, fontSize = 28.sp, lineHeight = 36.sp, color = SimColors.Text)
+                Text(message.text, fontSize = 32.sp, lineHeight = 40.sp, color = SimColors.Text)
                 Text(
                     text = DateFormat.getTimeFormat(context).format(Date(message.ts)),
-                    fontSize = 18.sp,
+                    fontSize = 20.sp,
                     color = SimColors.Time,
                     modifier = Modifier.align(Alignment.End).padding(top = 4.dp),
                 )

@@ -24,6 +24,7 @@ object SimColors {
     val Time = Color(0xFF5F5B63)
     val Text = Color(0xFF1D1B20)
     val Banner = Color(0xFFFFE08A)
+    val Divider = Color(0xFFCAC4D0)
     val Avatars = listOf(
         Color(0xFF6750A4), Color(0xFFB3261E), Color(0xFF1565C0),
         Color(0xFF2E7D32), Color(0xFFAD5A00), Color(0xFF00838F),

@@ -3,7 +3,8 @@
     <string name="app_name" translatable="false">WA Simulator</string>
     <string name="banner">Simulator: a test tool, not a real messenger. No message leaves this device.</string>
     <string name="clear_all">Clear all</string>
-    <string name="no_chats">No chats yet. Tap + to simulate an incoming message.</string>
+    <string name="no_chats">No chats yet. Tap “%1$s” to simulate an incoming message.</string>
+    <string name="simulate_button">New test message</string>
     <string name="simulate_title">Simulate incoming message</string>
     <string name="simulate_contacts">Sender from contacts</string>
     <string name="simulate_no_contacts">No contacts available (permission missing or no contact with a number).</string>
