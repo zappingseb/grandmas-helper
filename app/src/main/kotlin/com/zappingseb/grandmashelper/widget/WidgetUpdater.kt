@@ -26,7 +26,8 @@ import com.zappingseb.grandmashelper.actions.EXTRA_CONTACT_ID
 import com.zappingseb.grandmashelper.actions.EXTRA_CONVERSATION
 import com.zappingseb.grandmashelper.actions.HelpActivity
 import com.zappingseb.grandmashelper.core.ChatMessage
-import com.zappingseb.grandmashelper.core.MeetLink
+import com.zappingseb.grandmashelper.actions.Launchers
+import com.zappingseb.grandmashelper.core.HelpTarget
 import com.zappingseb.grandmashelper.core.MessageTimeFormatter
 import com.zappingseb.grandmashelper.core.WidgetSizes
 import com.zappingseb.grandmashelper.data.FamilyContact
@@ -137,7 +138,7 @@ object WidgetUpdater {
     private fun help(context: Context, options: Bundle): RemoteViews {
         val settings = SettingsStore(context).load()
         val name = settings.helperName.trim()
-        val ready = MeetLink.isValid(settings.meetLink)
+        val ready = Launchers.helpTarget(context, settings) != HelpTarget.None
         val title =
             if (name.isEmpty()) context.getString(R.string.widget_help_title_generic)
             else context.getString(R.string.widget_help_title, name)

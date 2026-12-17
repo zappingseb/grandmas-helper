@@ -27,6 +27,8 @@ data class Settings(
     val contacts: List<FamilyContact> = emptyList(),
     val helperName: String = "",
     val meetLink: String = "",
+    /** Package of the remote-support app the help button opens; empty: the Meet link. */
+    val helpApp: String = "",
     val countryCode: String = PhoneNumbers.DEFAULT_COUNTRY_CODE,
     /** Show the large Back and Home buttons while the accessibility service is on. */
     val navBarEnabled: Boolean = true,
@@ -43,6 +45,7 @@ class SettingsStore(context: Context) {
         contacts = parseContacts(prefs.getString(KEY_CONTACTS, null)),
         helperName = prefs.getString(KEY_HELPER, "").orEmpty(),
         meetLink = prefs.getString(KEY_MEET, "").orEmpty(),
+        helpApp = prefs.getString(KEY_HELP_APP, "").orEmpty(),
         countryCode = prefs.getString(KEY_CC, null) ?: PhoneNumbers.DEFAULT_COUNTRY_CODE,
         navBarEnabled = prefs.getBoolean(KEY_NAV_BAR, true),
         navBarFallbackHeight = prefs.getInt(KEY_NAV_BAR_FALLBACK, NavBarSizing.DEFAULT_FALLBACK_HEIGHT),
@@ -65,6 +68,7 @@ class SettingsStore(context: Context) {
             .putString(KEY_CONTACTS, array.toString())
             .putString(KEY_HELPER, settings.helperName)
             .putString(KEY_MEET, settings.meetLink)
+            .putString(KEY_HELP_APP, settings.helpApp)
             .putString(KEY_CC, settings.countryCode)
             .putBoolean(KEY_NAV_BAR, settings.navBarEnabled)
             .putInt(KEY_NAV_BAR_FALLBACK, settings.navBarFallbackHeight)
@@ -107,6 +111,7 @@ class SettingsStore(context: Context) {
         private const val KEY_CONTACTS = "contacts"
         private const val KEY_HELPER = "helperName"
         private const val KEY_MEET = "meetLink"
+        private const val KEY_HELP_APP = "helpApp"
         private const val KEY_CC = "countryCode"
         private const val KEY_NAV_BAR = "navBarEnabled"
         private const val KEY_NAV_BAR_FALLBACK = "navBarFallbackHeight"

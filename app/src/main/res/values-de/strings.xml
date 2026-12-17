@@ -109,4 +109,12 @@
     <string name="settings_all_apps">Alle Apps</string>
     <string name="settings_all_apps_hint">Alle installierten Apps, zum Beispiel die Systemeinstellungen.</string>
     <string name="settings_open">Öffnen</string>
+
+    <!-- Help app -->
+    <string name="settings_help_app">App für die Hilfe aus der Ferne</string>
+    <string name="settings_help_app_none">Keine (Google-Meet-Link verwenden)</string>
+    <string name="settings_help_app_missing">%1$s (nicht installiert)</string>
+    <string name="settings_help_app_choose">Auswählen</string>
+    <string name="settings_help_app_hint">Google Meet zeigt nur den Bildschirm. Um das Tablet aus der Ferne zu bedienen, eine Fernwartungs-App installieren und hier auswählen; die Hilfe-Taste öffnet dann diese App.</string>
+    <string name="toast_no_help_app">Die App für die Hilfe kann nicht geöffnet werden</string>
 </resources>

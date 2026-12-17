@@ -7,6 +7,13 @@ import android.appwidget.AppWidgetProvider
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.clickable
+import com.zappingseb.grandmashelper.core.AppEntry
+import com.zappingseb.grandmashelper.core.AppList
 import com.zappingseb.grandmashelper.home.AppsActivity
 import com.zappingseb.grandmashelper.home.HomeActivity
 import android.content.pm.PackageManager
@@ -327,7 +334,82 @@ class SettingsActivity : ComponentActivity() {
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 modifier = Modifier.fillMaxWidth(),
             )
+            HelpAppRow()
         }
+    }
+
+    /** The remote-support app the help button opens instead of the Meet link. */
+    @Composable
+    private fun HelpAppRow() {
+        var choosing by remember { mutableStateOf(false) }
+        val chosen = settings.helpApp
+        val label = when {
+            chosen.isEmpty() -> stringResource(R.string.settings_help_app_none)
+            else -> appLabel(chosen) ?: stringResource(R.string.settings_help_app_missing, chosen)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_help_app), style = MaterialTheme.typography.bodyLarge)
+                Text(label, style = MaterialTheme.typography.bodyMedium)
+            }
+            FilledTonalButton(onClick = { choosing = true }) { Text(stringResource(R.string.settings_help_app_choose)) }
+        }
+        Text(stringResource(R.string.settings_help_app_hint), style = MaterialTheme.typography.bodyMedium)
+        if (!choosing) return
+        val apps = remember { installedApps() }
+        AlertDialog(
+            onDismissRequest = { choosing = false },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { choosing = false }) { Text(stringResource(R.string.voice_close)) }
+            },
+            title = { Text(stringResource(R.string.settings_help_app)) },
+            text = {
+                LazyColumn {
+                    item {
+                        HelpAppChoice(stringResource(R.string.settings_help_app_none)) {
+                            change(settings.copy(helpApp = ""))
+                            choosing = false
+                        }
+                    }
+                    items(apps) { app ->
+                        HelpAppChoice(app.label) {
+                            change(settings.copy(helpApp = app.packageName))
+                            choosing = false
+                        }
+                    }
+                }
+            },
+        )
+    }
+
+    @Composable
+    private fun HelpAppChoice(label: String, onClick: () -> Unit) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(vertical = 14.dp),
+        )
+    }
+
+    private fun appLabel(packageName: String): String? = try {
+        packageManager.getApplicationLabel(packageManager.getApplicationInfo(packageName, 0)).toString()
+    } catch (e: PackageManager.NameNotFoundException) {
+        null
+    }
+
+    private fun installedApps(): List<AppEntry> {
+        val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        return AppList.sorted(
+            packageManager.queryIntentActivities(launcher, 0).map {
+                AppEntry(it.loadLabel(packageManager).toString(), it.activityInfo.packageName, it.activityInfo.name)
+            },
+            ownPackage = packageName,
+            locale = resources.configuration.locales[0],
+        ).distinctBy { it.packageName }
     }
 
     @Composable

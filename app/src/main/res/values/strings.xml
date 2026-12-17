@@ -116,4 +116,12 @@
     <string name="settings_all_apps">All apps</string>
     <string name="settings_all_apps_hint">Every installed app, for example the system settings.</string>
     <string name="settings_open">Open</string>
+
+    <!-- Help app -->
+    <string name="settings_help_app">App for remote help</string>
+    <string name="settings_help_app_none">None (use the Google Meet link)</string>
+    <string name="settings_help_app_missing">%1$s (not installed)</string>
+    <string name="settings_help_app_choose">Choose</string>
+    <string name="settings_help_app_hint">Google Meet only shows the screen. To control the tablet from afar, install a remote-support app and choose it here; the help button then opens that app.</string>
+    <string name="toast_no_help_app">The app for remote help cannot be opened</string>
 </resources>

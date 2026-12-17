@@ -9,10 +9,11 @@ import android.net.Uri
 import android.util.Log
 import android.widget.Toast
 import com.zappingseb.grandmashelper.R
-import com.zappingseb.grandmashelper.core.MeetLink
+import com.zappingseb.grandmashelper.core.HelpTarget
 import com.zappingseb.grandmashelper.core.NotificationFilter
 import com.zappingseb.grandmashelper.core.PhoneNumbers
 import com.zappingseb.grandmashelper.data.FamilyContact
+import com.zappingseb.grandmashelper.data.Settings
 import com.zappingseb.grandmashelper.settings.SettingsActivity
 
 /** Everything that leaves the app: phone call, WhatsApp chat, Google Meet. */
@@ -88,12 +89,32 @@ object Launchers {
         }
     }
 
-    /** Opens the helper's Google Meet link, or the settings when none is set. */
-    fun openHelp(context: Context, meetLink: String) {
-        if (!MeetLink.isValid(meetLink)) {
-            openSettings(context)
-            return
+    fun helpTarget(context: Context, settings: Settings): HelpTarget =
+        HelpTarget.choose(settings.helpApp, { isInstalled(context, it) }, settings.meetLink)
+
+    /** Opens the remote-support app or the helper's Google Meet link, or the settings when none is set. */
+    fun openHelp(context: Context, settings: Settings) {
+        when (val target = helpTarget(context, settings)) {
+            is HelpTarget.App -> openApp(context, target.packageName)
+            is HelpTarget.Meet -> openMeet(context, target.link)
+            HelpTarget.None -> openSettings(context)
         }
+    }
+
+    private fun openApp(context: Context, packageName: String) {
+        val intent = context.packageManager.getLaunchIntentForPackage(packageName)
+        try {
+            if (intent != null) {
+                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                return
+            }
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "$packageName cannot be started", e)
+        }
+        Toast.makeText(context, R.string.toast_no_help_app, Toast.LENGTH_LONG).show()
+    }
+
+    private fun openMeet(context: Context, meetLink: String) {
         val view = Intent(Intent.ACTION_VIEW, Uri.parse(meetLink)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (isInstalled(context, MEET_PACKAGE)) {
             try {

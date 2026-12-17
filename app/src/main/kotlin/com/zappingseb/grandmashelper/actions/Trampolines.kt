@@ -49,7 +49,7 @@ class ChatActivity : Activity() {
 class HelpActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Launchers.openHelp(this, SettingsStore(this).load().meetLink)
+        Launchers.openHelp(this, SettingsStore(this).load())
         finish()
     }
 }
