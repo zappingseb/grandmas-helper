@@ -1,0 +1,10 @@
+title: Grandma's Helper
+description: Ein Tablet-Startbildschirm für Seniorinnen und Senioren – anrufen, Nachrichten lesen und Hilfe holen mit wenigen großen Tasten.
+lang: de
+url: https://zappingseb.github.io
+baseurl: /grandmas-helper
+repository_url: https://github.com/zappingseb/grandmas-helper
+permalink: pretty
+markdown: kramdown
+exclude:
+  - README.md

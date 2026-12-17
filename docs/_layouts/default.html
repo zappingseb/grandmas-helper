@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% if page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>
+      </span>
+      <span>{{ site.title }}</span>
+      <span class="brand-sub">Hilfe</span>
+    </a>
+    <a class="topbar-link" href="{{ site.repository_url }}">GitHub</a>
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar" aria-label="Inhalt">
+      <details class="nav-toggle" open>
+        <summary>Inhalt</summary>
+        {% for group in site.data.nav %}
+        <p class="nav-group">{{ group.title }}</p>
+        <ul>
+          {% for item in group.items %}
+          <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+      </details>
+    </nav>
+
+    <main class="content">
+      {% if page.section %}<p class="eyebrow">{{ page.section }}</p>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+      {{ content }}
+
+      {% assign flat = "" | split: "" %}
+      {% for group in site.data.nav %}{% for item in group.items %}{% assign flat = flat | push: item %}{% endfor %}{% endfor %}
+      {% for item in flat %}
+        {% if item.url == page.url %}
+          {% assign prev_index = forloop.index0 | minus: 1 %}
+          {% assign next_index = forloop.index0 | plus: 1 %}
+          <nav class="pager" aria-label="Weitere Seiten">
+            {% if forloop.first %}<span></span>{% else %}{% assign prev = flat[prev_index] %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><small>Zurück</small>{{ prev.title }}</a>{% endif %}
+            {% unless forloop.last %}{% assign next = flat[next_index] %}<a class="pager-next" href="{{ next.url | relative_url }}"><small>Weiter</small>{{ next.title }}</a>{% endunless %}
+          </nav>
+        {% endif %}
+      {% endfor %}
+
+      <footer class="footer">
+        Grandma's Helper ist ein privates Open-Source-Projekt.
+        <a href="{{ site.repository_url }}">Quellcode auf GitHub</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

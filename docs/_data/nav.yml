@@ -1,0 +1,34 @@
+- title: Erste Schritte
+  items:
+    - title: Überblick
+      url: /
+    - title: Installieren
+      url: /erste-schritte/installieren/
+    - title: Einrichten
+      url: /erste-schritte/einrichten/
+- title: Benutzen
+  items:
+    - title: Der Startbildschirm
+      url: /benutzen/startbildschirm/
+    - title: Jemanden anrufen
+      url: /benutzen/anrufen/
+    - title: Mit der Stimme anrufen
+      url: /benutzen/sprachanruf/
+    - title: Nachrichten lesen
+      url: /benutzen/nachrichten/
+    - title: Hilfe holen
+      url: /benutzen/hilfe-holen/
+- title: Für Angehörige
+  items:
+    - title: Hilfe aus der Ferne
+      url: /angehoerige/hilfe-aus-der-ferne/
+    - title: Startbildschirm und große Tasten
+      url: /angehoerige/startbildschirm-und-tasten/
+    - title: Fehlerbehebung
+      url: /angehoerige/fehlerbehebung/
+- title: Mehr
+  items:
+    - title: Datenschutz
+      url: /datenschutz/
+    - title: Für Entwickler
+      url: /entwicklung/
