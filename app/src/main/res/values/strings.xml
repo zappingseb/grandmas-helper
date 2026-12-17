@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Grandma\'s Helper</string>
+
+    <!-- Widgets -->
+    <string name="widget_voice_label">Say a name and call</string>
+    <string name="widget_voice_text">Say a name and call</string>
+    <string name="widget_voice_description">One big button: say the name of a family member to call them.</string>
+    <string name="widget_family_label">My family</string>
+    <string name="widget_family_title">My family</string>
+    <string name="widget_family_description">Family members with big buttons for a phone call and WhatsApp.</string>
+    <string name="widget_family_empty">Tap to choose your family</string>
+    <string name="widget_call">Call</string>
+    <string name="widget_whatsapp" translatable="false">WhatsApp</string>
+    <string name="widget_messages_label">Last messages</string>
+    <string name="widget_messages_title">Last messages</string>
+    <string name="widget_messages_description">The latest WhatsApp messages in large type.</string>
+    <string name="widget_messages_empty">No messages yet</string>
+    <string name="widget_messages_setup">Tap to set up</string>
+    <string name="widget_unread">Unread</string>
+    <string name="widget_help_label">Get help</string>
+    <string name="widget_help_title">Get help from %1$s</string>
+    <string name="widget_help_subtitle">%1$s helps you from afar</string>
+    <string name="widget_help_title_generic">Get help</string>
+    <string name="widget_help_subtitle_generic">Someone helps you from afar</string>
+    <string name="widget_help_setup">Tap to set up</string>
+    <string name="widget_help_description">Opens a Google Meet call with your helper.</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="sample_name_1" translatable="false">Anna</string>
+    <string name="sample_time" translatable="false">14:32</string>
+    <string name="sample_message">See you tomorrow at 3!</string>
+
+    <!-- Toasts -->
+    <string name="toast_no_whatsapp">WhatsApp is not installed</string>
+    <string name="toast_no_phone_app">No phone app found</string>
+    <string name="toast_no_browser">The link cannot be opened</string>
+    <string name="toast_contact_exists">This contact is already in the list</string>
+    <string name="toast_contact_failed">The contact could not be read</string>
+    <string name="toast_pin_unsupported">This home screen cannot add widgets automatically. Long-press the home screen and choose “Widgets”.</string>
+
+    <!-- Voice screen -->
+    <string name="voice_listening">Who would you like to call?</string>
+    <string name="voice_listening_hint">Say a name, for example “%1$s”</string>
+    <string name="voice_calling">Calling %1$s …</string>
+    <string name="voice_would_call">Recognised: %1$s (test, no call)</string>
+    <string name="voice_not_understood">Not understood</string>
+    <string name="voice_heard">Heard: “%1$s”</string>
+    <string name="voice_tap_name">Tap a name to call:</string>
+    <string name="voice_unavailable">Voice recognition is not available</string>
+    <string name="voice_no_contacts">No family members have been chosen yet</string>
+    <string name="voice_retry">Try again</string>
+    <string name="voice_close">Close</string>
+    <string name="voice_open_settings">Open settings</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Grandma\'s Helper – Settings</string>
+    <string name="settings_family">My family</string>
+    <string name="settings_family_hint">Up to %1$d people. The short name is shown on the card and is the name to say for a voice call.</string>
+    <string name="settings_add_contact">Add contact</string>
+    <string name="settings_contact_name">Short name</string>
+    <string name="settings_move_up">Move up</string>
+    <string name="settings_move_down">Move down</string>
+    <string name="settings_remove">Remove</string>
+    <string name="settings_no_contacts">No contacts chosen yet.</string>
+    <string name="settings_name_duplicate">Two cards share this name – voice calls cannot tell them apart.</string>
+    <string name="settings_help">Remote help</string>
+    <string name="settings_helper_name">Name of the helper</string>
+    <string name="settings_meet_link">Google Meet link</string>
+    <string name="settings_meet_link_hint">https://meet.google.com/abc-defg-hij</string>
+    <string name="settings_meet_link_error">The link must start with https://meet.google.com/</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_country_code">Country code for numbers without one</string>
+    <string name="settings_country_code_hint">Used for numbers that start with 0, for example 49 for Germany.</string>
+    <string name="settings_permissions">Permissions</string>
+    <string name="perm_contacts">Contacts (photos)</string>
+    <string name="perm_phone">Phone (call directly)</string>
+    <string name="perm_microphone">Microphone (voice call)</string>
+    <string name="perm_notifications">Notification access (WhatsApp messages)</string>
+    <string name="perm_granted">Allowed</string>
+    <string name="perm_missing">Not allowed</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_open_settings">Open settings</string>
+    <string name="perm_app_settings">App permissions in system settings</string>
+    <string name="settings_widgets">Add widgets to the home screen</string>
+    <string name="settings_widgets_hint">You can also long-press the home screen and choose “Widgets”.</string>
+    <string name="settings_widget_added">On the home screen</string>
+    <string name="settings_add">Add</string>
+</resources>

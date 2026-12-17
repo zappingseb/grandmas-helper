@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widgets -->
+    <string name="widget_voice_label">Namen sagen und anrufen</string>
+    <string name="widget_voice_text">Namen sagen und anrufen</string>
+    <string name="widget_voice_description">Ein großer Knopf: Namen eines Familienmitglieds sagen und anrufen.</string>
+    <string name="widget_family_label">Meine Familie</string>
+    <string name="widget_family_title">Meine Familie</string>
+    <string name="widget_family_description">Familienmitglieder mit großen Knöpfen für Anruf und WhatsApp.</string>
+    <string name="widget_family_empty">Tippen, um die Familie auszuwählen</string>
+    <string name="widget_call">Anrufen</string>
+    <string name="widget_messages_label">Letzte Nachrichten</string>
+    <string name="widget_messages_title">Letzte Nachrichten</string>
+    <string name="widget_messages_description">Die neuesten WhatsApp-Nachrichten in großer Schrift.</string>
+    <string name="widget_messages_empty">Noch keine Nachrichten</string>
+    <string name="widget_messages_setup">Tippen zum Einrichten</string>
+    <string name="widget_unread">Ungelesen</string>
+    <string name="widget_help_label">Hilfe holen</string>
+    <string name="widget_help_title">Hilfe von %1$s holen</string>
+    <string name="widget_help_subtitle">%1$s hilft dir aus der Ferne</string>
+    <string name="widget_help_title_generic">Hilfe holen</string>
+    <string name="widget_help_subtitle_generic">Jemand hilft dir aus der Ferne</string>
+    <string name="widget_help_setup">Tippen zum Einrichten</string>
+    <string name="widget_help_description">Öffnet ein Google-Meet-Gespräch mit deiner Hilfsperson.</string>
+    <string name="yesterday">Gestern</string>
+    <string name="sample_message">Wir kommen morgen um 15 Uhr!</string>
+
+    <!-- Toasts -->
+    <string name="toast_no_whatsapp">WhatsApp ist nicht installiert</string>
+    <string name="toast_no_phone_app">Keine Telefon-App gefunden</string>
+    <string name="toast_no_browser">Der Link kann nicht geöffnet werden</string>
+    <string name="toast_contact_exists">Dieser Kontakt ist schon in der Liste</string>
+    <string name="toast_contact_failed">Der Kontakt konnte nicht gelesen werden</string>
+    <string name="toast_pin_unsupported">Dieser Startbildschirm kann Widgets nicht automatisch hinzufügen. Lange auf den Startbildschirm drücken und „Widgets“ wählen.</string>
+
+    <!-- Voice screen -->
+    <string name="voice_listening">Wen möchtest du anrufen?</string>
+    <string name="voice_listening_hint">Sag einen Namen, zum Beispiel „%1$s“</string>
+    <string name="voice_calling">Rufe %1$s an …</string>
+    <string name="voice_would_call">Erkannt: %1$s (Test, kein Anruf)</string>
+    <string name="voice_not_understood">Nicht verstanden</string>
+    <string name="voice_heard">Gehört: „%1$s“</string>
+    <string name="voice_tap_name">Tippe auf einen Namen zum Anrufen:</string>
+    <string name="voice_unavailable">Die Spracherkennung ist nicht verfügbar</string>
+    <string name="voice_no_contacts">Es wurden noch keine Familienmitglieder ausgewählt</string>
+    <string name="voice_retry">Noch einmal</string>
+    <string name="voice_close">Schließen</string>
+    <string name="voice_open_settings">Einstellungen öffnen</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Grandma\'s Helper – Einstellungen</string>
+    <string name="settings_family">Meine Familie</string>
+    <string name="settings_family_hint">Bis zu %1$d Personen. Der Kurzname steht auf der Karte und ist der Name, den man für einen Sprachanruf sagt.</string>
+    <string name="settings_add_contact">Kontakt hinzufügen</string>
+    <string name="settings_contact_name">Kurzname</string>
+    <string name="settings_move_up">Nach oben</string>
+    <string name="settings_move_down">Nach unten</string>
+    <string name="settings_remove">Entfernen</string>
+    <string name="settings_no_contacts">Noch keine Kontakte ausgewählt.</string>
+    <string name="settings_name_duplicate">Zwei Karten haben diesen Namen – Sprachanrufe können sie nicht unterscheiden.</string>
+    <string name="settings_help">Hilfe aus der Ferne</string>
+    <string name="settings_helper_name">Name der Hilfsperson</string>
+    <string name="settings_meet_link">Google-Meet-Link</string>
+    <string name="settings_meet_link_hint">https://meet.google.com/abc-defg-hij</string>
+    <string name="settings_meet_link_error">Der Link muss mit https://meet.google.com/ beginnen</string>
+    <string name="settings_whatsapp">WhatsApp</string>
+    <string name="settings_country_code">Ländervorwahl für Nummern ohne Vorwahl</string>
+    <string name="settings_country_code_hint">Gilt für Nummern, die mit 0 beginnen, zum Beispiel 49 für Deutschland.</string>
+    <string name="settings_permissions">Berechtigungen</string>
+    <string name="perm_contacts">Kontakte (Fotos)</string>
+    <string name="perm_phone">Telefon (direkt anrufen)</string>
+    <string name="perm_microphone">Mikrofon (Sprachanruf)</string>
+    <string name="perm_notifications">Benachrichtigungszugriff (WhatsApp-Nachrichten)</string>
+    <string name="perm_granted">Erlaubt</string>
+    <string name="perm_missing">Nicht erlaubt</string>
+    <string name="perm_allow">Erlauben</string>
+    <string name="perm_open_settings">Einstellungen öffnen</string>
+    <string name="perm_app_settings">App-Berechtigungen in den Systemeinstellungen</string>
+    <string name="settings_widgets">Widgets zum Startbildschirm hinzufügen</string>
+    <string name="settings_widgets_hint">Alternativ lange auf den Startbildschirm drücken und „Widgets“ wählen.</string>
+    <string name="settings_widget_added">Auf dem Startbildschirm</string>
+    <string name="settings_add">Hinzufügen</string>
+</resources>

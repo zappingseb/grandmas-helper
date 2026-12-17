@@ -41,6 +41,9 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
+    implementation(libs.compose.material.icons)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)
+    // org.json is part of the Android framework but only stubbed in local unit tests.
+    testImplementation("org.json:json:20261213")
 }

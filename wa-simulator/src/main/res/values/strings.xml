@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">WA Simulator</string>
+    <string name="banner">Simulator: a test tool, not a real messenger. No message leaves this device.</string>
+    <string name="clear_all">Clear all</string>
+    <string name="no_chats">No chats yet. Tap + to simulate an incoming message.</string>
+    <string name="simulate_title">Simulate incoming message</string>
+    <string name="simulate_contacts">Sender from contacts</string>
+    <string name="simulate_no_contacts">No contacts available (permission missing or no contact with a number).</string>
+    <string name="simulate_name">Name</string>
+    <string name="simulate_phone">Phone number (optional)</string>
+    <string name="simulate_text">Message</string>
+    <string name="simulate_receive">Receive</string>
+    <string name="cancel">Cancel</string>
+    <string name="chat_subtitle">Simulator</string>
+    <string name="back">Back</string>
+    <string name="send">Send</string>
+    <string name="write_message">Write a message</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="channel_messages">Messages</string>
+    <string name="me">Me</string>
+    <plurals name="summary_new_messages">
+        <item quantity="one">%d new message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+</resources>
