@@ -80,4 +80,18 @@
     <string name="settings_widgets_hint">Alternativ lange auf den Startbildschirm drücken und „Widgets“ wählen.</string>
     <string name="settings_widget_added">Auf dem Startbildschirm</string>
     <string name="settings_add">Hinzufügen</string>
+
+    <!-- Large navigation buttons -->
+    <string name="nav_back">Zurück</string>
+    <string name="nav_home">Startseite</string>
+    <string name="nav_service_label">Grandma\'s Helper – große Navigationstasten</string>
+    <string name="nav_service_summary">Zeigt große Tasten „Zurück“ und „Startseite“ am unteren Bildschirmrand.</string>
+    <string name="nav_service_description">Zeigt zwei große Tasten, „Zurück“ und „Startseite“, über den kleinen Navigationstasten des Systems. Der Dienst drückt nur „Zurück“ oder „Startseite“ für dich. Er liest weder den Bildschirminhalt noch deine Eingaben.</string>
+    <string name="settings_nav">Große Navigationstasten</string>
+    <string name="settings_nav_service">Bedienungshilfe</string>
+    <string name="settings_nav_on">Eingeschaltet</string>
+    <string name="settings_nav_off">Ausgeschaltet</string>
+    <string name="settings_nav_open">Bedienungshilfen öffnen</string>
+    <string name="settings_nav_show">Tasten „Zurück“ und „Startseite“ anzeigen</string>
+    <string name="settings_nav_hint">„%1$s“ in den Bedienungshilfen einschalten. Am besten mit der 3-Tasten-Navigation: Die Tasten decken dann genau die Navigationsleiste des Systems ab. Auf Xiaomi-Geräten Autostart erlauben und die Akkubeschränkungen für diese App aufheben, damit der Dienst nicht beendet wird.</string>
 </resources>

@@ -44,6 +44,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.lightColorScheme
@@ -68,6 +69,7 @@ import com.zappingseb.grandmashelper.data.ContactImporter
 import com.zappingseb.grandmashelper.data.FamilyContact
 import com.zappingseb.grandmashelper.data.Settings
 import com.zappingseb.grandmashelper.data.SettingsStore
+import com.zappingseb.grandmashelper.navbar.NavBarService
 import com.zappingseb.grandmashelper.notifications.WhatsAppNotificationListener
 import com.zappingseb.grandmashelper.widget.Avatars
 import com.zappingseb.grandmashelper.widget.FamilyWidgetReceiver
@@ -181,6 +183,7 @@ class SettingsActivity : ComponentActivity() {
                     HelpSection()
                     WhatsAppSection()
                     PermissionSection(tick)
+                    NavSection(tick)
                     WidgetSection(tick)
                 }
             }
@@ -387,12 +390,56 @@ class SettingsActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun StatusRow(label: String, ok: Boolean, button: String, showButtonWhenOk: Boolean = false, onClick: () -> Unit) {
+    private fun NavSection(@Suppress("UNUSED_PARAMETER") tick: Int) {
+        Section(stringResource(R.string.settings_nav)) {
+            Text(
+                stringResource(R.string.settings_nav_hint, stringResource(R.string.nav_service_label)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            StatusRow(
+                label = stringResource(R.string.settings_nav_service),
+                ok = NavBarService.isEnabled(this),
+                okText = R.string.settings_nav_on,
+                missingText = R.string.settings_nav_off,
+                button = stringResource(R.string.settings_nav_open),
+                showButtonWhenOk = true,
+                onClick = {
+                    try {
+                        startActivity(Intent(SystemSettings.ACTION_ACCESSIBILITY_SETTINGS))
+                    } catch (e: ActivityNotFoundException) {
+                        startActivity(Intent(SystemSettings.ACTION_SETTINGS))
+                    }
+                },
+            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    stringResource(R.string.settings_nav_show),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f),
+                )
+                Switch(
+                    checked = settings.navBarEnabled,
+                    onCheckedChange = { change(settings.copy(navBarEnabled = it)) },
+                )
+            }
+        }
+    }
+
+    @Composable
+    private fun StatusRow(
+        label: String,
+        ok: Boolean,
+        button: String,
+        showButtonWhenOk: Boolean = false,
+        okText: Int = R.string.perm_granted,
+        missingText: Int = R.string.perm_missing,
+        onClick: () -> Unit,
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(label, style = MaterialTheme.typography.bodyLarge)
                 Text(
-                    stringResource(if (ok) R.string.perm_granted else R.string.perm_missing),
+                    stringResource(if (ok) okText else missingText),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (ok) Color(0xFF146C2E) else MaterialTheme.colorScheme.error,
                 )

@@ -12,9 +12,12 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.util.TypedValue
 import android.view.View
+import android.view.ViewGroup
 import android.widget.RemoteViews
+import com.zappingseb.grandmashelper.BuildConfig
 import com.zappingseb.grandmashelper.R
 import com.zappingseb.grandmashelper.actions.CallActivity
 import com.zappingseb.grandmashelper.actions.ChatActivity
@@ -35,6 +38,42 @@ import com.zappingseb.grandmashelper.voice.VoiceActivity
 
 /** Builds the RemoteViews of all four widgets and pushes them to the home screen. */
 object WidgetUpdater {
+    private const val TAG = "WidgetUpdater"
+
+    /** Debug builds only: width and height in dp to lay the family widget out for, see [debugFamilySize]. */
+    @Volatile
+    private var debugFamilySize: Pair<Int, Int>? = null
+
+    @Volatile
+    private var debugFamilyContacts = 0
+
+    /**
+     * Debug builds only: draws the family widget as if the launcher had given it [widthDp] x
+     * [heightDp] and only the first [contacts] people (0: all), to check the small sizes without
+     * resizing it by hand. A size of 0 restores the real one.
+     */
+    fun debugFamilySize(context: Context, widthDp: Int, heightDp: Int, contacts: Int) {
+        if (!BuildConfig.DEBUG) return
+        debugFamilyContacts = contacts.coerceIn(0, SettingsStore.MAX_CONTACTS)
+        debugFamilySize = if (widthDp > 0 && heightDp > 0) widthDp to heightDp else null
+        val manager = AppWidgetManager.getInstance(context) ?: return
+        for (id in manager.getAppWidgetIds(ComponentName(context, FamilyWidgetReceiver::class.java))) {
+            val views = family(context, manager.getAppWidgetOptions(id))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val forced = debugFamilySize
+                if (forced != null) {
+                    views.setViewLayoutWidth(R.id.widget_root, forced.first.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
+                    views.setViewLayoutHeight(R.id.widget_root, forced.second.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
+                } else {
+                    val fill = ViewGroup.LayoutParams.MATCH_PARENT.toFloat()
+                    views.setViewLayoutWidth(R.id.widget_root, fill, TypedValue.COMPLEX_UNIT_PX)
+                    views.setViewLayoutHeight(R.id.widget_root, fill, TypedValue.COMPLEX_UNIT_PX)
+                }
+            }
+            manager.updateAppWidget(id, views)
+        }
+    }
+
     fun updateAll(context: Context) {
         update(context, VoiceWidgetReceiver::class.java)
         update(context, FamilyWidgetReceiver::class.java)
@@ -116,7 +155,8 @@ object WidgetUpdater {
     }
 
     private fun family(context: Context, options: Bundle): RemoteViews {
-        val contacts = SettingsStore(context).load().contacts.take(SettingsStore.MAX_CONTACTS)
+        val limit = if (debugFamilyContacts > 0) debugFamilyContacts else SettingsStore.MAX_CONTACTS
+        val contacts = SettingsStore(context).load().contacts.take(limit)
         val views = RemoteViews(context.packageName, R.layout.widget_family)
         views.removeAllViews(R.id.family_rows)
         if (contacts.isEmpty()) {
@@ -128,13 +168,18 @@ object WidgetUpdater {
         views.setViewVisibility(R.id.family_rows, View.VISIBLE)
         views.setViewVisibility(R.id.family_empty, View.GONE)
 
-        val layout = WidgetSizes.family(heightDp(context, options), contacts.size)
-        val cardLayout = if (layout.compact) R.layout.widget_family_card_compact else R.layout.widget_family_card
-        val photoPx = dp(context, if (layout.compact) 64 else 104)
-        contacts.chunked(2).take(layout.rows).forEach { pair ->
+        val forced = debugFamilySize
+        val widthDp = forced?.first ?: widthDp(context, options)
+        val heightDp = forced?.second ?: heightDp(context, options)
+        val layout = WidgetSizes.family(widthDp, heightDp, contacts.size)
+        if (BuildConfig.DEBUG) Log.d(TAG, "family ${widthDp}x$heightDp dp, ${contacts.size} contacts: $layout")
+        views.setViewVisibility(R.id.family_title, if (layout.showTitle) View.VISIBLE else View.GONE)
+        val padding = dp(context, if (layout.showTitle) WidgetSizes.FAMILY_PADDING else WidgetSizes.FAMILY_PADDING_NO_TITLE)
+        views.setViewPadding(R.id.widget_root, padding, padding, padding, padding)
+        contacts.chunked(layout.columns).take(layout.rows).forEach { cells ->
             val row = RemoteViews(context.packageName, R.layout.widget_family_row)
-            pair.forEach { contact -> row.addView(R.id.family_row, card(context, contact, cardLayout, photoPx)) }
-            if (pair.size == 1 && contacts.size > 1) {
+            cells.forEach { contact -> row.addView(R.id.family_row, card(context, contact, layout)) }
+            repeat(layout.columns - cells.size) {
                 row.addView(R.id.family_row, RemoteViews(context.packageName, R.layout.widget_family_spacer))
             }
             views.addView(R.id.family_rows, row)
@@ -142,10 +187,25 @@ object WidgetUpdater {
         return views
     }
 
-    private fun card(context: Context, contact: FamilyContact, layout: Int, photoPx: Int): RemoteViews =
-        RemoteViews(context.packageName, layout).apply {
+    private fun card(context: Context, contact: FamilyContact, layout: WidgetSizes.FamilyLayout): RemoteViews {
+        val resource = when (layout.tier) {
+            WidgetSizes.CardTier.FULL -> R.layout.widget_family_card
+            WidgetSizes.CardTier.COMPACT -> R.layout.widget_family_card_compact
+            WidgetSizes.CardTier.STACKED -> R.layout.widget_family_card_stacked
+            WidgetSizes.CardTier.SLIM -> R.layout.widget_family_card_slim
+            WidgetSizes.CardTier.MINI -> R.layout.widget_family_card_mini
+        }
+        return RemoteViews(context.packageName, resource).apply {
             setTextViewText(R.id.card_name, contact.displayName)
-            setImageViewBitmap(R.id.card_photo, Avatars.forContact(context, contact, photoPx))
+            when {
+                layout.tier == WidgetSizes.CardTier.SLIM -> Unit // has no photo
+                layout.showPhoto ->
+                    setImageViewBitmap(R.id.card_photo, Avatars.forContact(context, contact, dp(context, layout.tier.photo)))
+                else -> setViewVisibility(R.id.card_photo, View.GONE)
+            }
+            // A button without label keeps its icon and its content description.
+            if (layout.buttons == WidgetSizes.ButtonStyle.ICONS) setViewVisibility(R.id.card_call_label, View.GONE)
+            if (layout.buttons != WidgetSizes.ButtonStyle.LABELS) setViewVisibility(R.id.card_whatsapp_label, View.GONE)
             setOnClickPendingIntent(
                 R.id.card_call,
                 activity(
@@ -165,6 +225,7 @@ object WidgetUpdater {
             setContentDescription(R.id.card_call, "${context.getString(R.string.widget_call)}: ${contact.displayName}")
             setContentDescription(R.id.card_whatsapp, "${context.getString(R.string.widget_whatsapp)}: ${contact.displayName}")
         }
+    }
 
     private fun messages(context: Context, options: Bundle): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_messages)

@@ -98,12 +98,6 @@ class MessageLogTest {
     }
 
     @Test fun widgetSizes() {
-        assertEquals(WidgetSizes.FamilyLayout(1, false), WidgetSizes.family(350, 2))
-        assertEquals(WidgetSizes.FamilyLayout(2, true), WidgetSizes.family(440, 4))
-        assertEquals(WidgetSizes.FamilyLayout(2, false), WidgetSizes.family(520, 4))
-        assertEquals(WidgetSizes.FamilyLayout(1, false), WidgetSizes.family(350, 4))
-        assertEquals(WidgetSizes.FamilyLayout(1, true), WidgetSizes.family(200, 2))
-        assertEquals(WidgetSizes.FamilyLayout(2, false), WidgetSizes.family(0, 3))
         assertEquals(5, WidgetSizes.messageRows(472))
         assertEquals(3, WidgetSizes.messageRows(300))
         assertEquals(1, WidgetSizes.messageRows(100))

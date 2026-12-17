@@ -2,4 +2,7 @@
 <resources>
     <color name="widget_text">#FF1C1B1F</color>
     <color name="widget_text_muted">#FF47454B</color>
+    <color name="nav_bar_background">#FF1C1B1F</color>
+    <color name="nav_bar_pressed">#FF625B71</color>
+    <color name="nav_bar_divider">#FF938F99</color>
 </resources>

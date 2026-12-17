@@ -85,4 +85,18 @@
     <string name="settings_widgets_hint">You can also long-press the home screen and choose “Widgets”.</string>
     <string name="settings_widget_added">On the home screen</string>
     <string name="settings_add">Add</string>
+
+    <!-- Large navigation buttons -->
+    <string name="nav_back">Back</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_service_label">Grandma\'s Helper – large navigation buttons</string>
+    <string name="nav_service_summary">Shows large Back and Home buttons at the bottom of the screen.</string>
+    <string name="nav_service_description">Shows two large buttons, Back and Home, over the small system navigation buttons. The service only presses Back or Home for you. It does not read the screen content or anything you type.</string>
+    <string name="settings_nav">Large navigation buttons</string>
+    <string name="settings_nav_service">Accessibility service</string>
+    <string name="settings_nav_on">Switched on</string>
+    <string name="settings_nav_off">Switched off</string>
+    <string name="settings_nav_open">Accessibility settings</string>
+    <string name="settings_nav_show">Show the Back and Home buttons</string>
+    <string name="settings_nav_hint">Switch on “%1$s” in the accessibility settings. Works best with 3-button navigation: the buttons then cover exactly the system navigation bar. On Xiaomi devices, allow autostart and remove the battery restrictions for this app so the service is not stopped.</string>
 </resources>

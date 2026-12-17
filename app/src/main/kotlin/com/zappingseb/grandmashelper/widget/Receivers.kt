@@ -28,6 +28,23 @@ abstract class BaseWidgetReceiver : AppWidgetProvider() {
 }
 
 class VoiceWidgetReceiver : BaseWidgetReceiver()
-class FamilyWidgetReceiver : BaseWidgetReceiver()
+class FamilyWidgetReceiver : BaseWidgetReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent)
+        if (intent.action == ACTION_DEBUG_SIZE) {
+            WidgetUpdater.debugFamilySize(
+                context,
+                intent.getIntExtra("width", 0),
+                intent.getIntExtra("height", 0),
+                intent.getIntExtra("contacts", 0),
+            )
+        }
+    }
+
+    companion object {
+        /** Debug builds: `am broadcast -n …/.widget.FamilyWidgetReceiver -a … --ei width 220 --ei height 309 --ei contacts 2`. */
+        const val ACTION_DEBUG_SIZE = "com.zappingseb.grandmashelper.DEBUG_FAMILY_SIZE"
+    }
+}
 class MessagesWidgetReceiver : BaseWidgetReceiver()
 class HelpWidgetReceiver : BaseWidgetReceiver()

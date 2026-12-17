@@ -3,30 +3,105 @@ package com.zappingseb.grandmashelper.core
 /** Layout arithmetic of the widgets, in dp. */
 object WidgetSizes {
     const val MESSAGE_ROWS = 5
-    private const val FAMILY_CHROME = 88 // padding + title
-    private const val FAMILY_ROW = 206
-    private const val FAMILY_ROW_COMPACT = 162
-    private const val ROW_GAP = 12
     private const val MESSAGES_CHROME = 84 // padding + header
     private const val MESSAGE_ROW = 66
+    private const val ROW_GAP = 12
 
-    data class FamilyLayout(val rows: Int, val compact: Boolean)
+    // --- family widget ----------------------------------------------------------------------
+
+    /** How a card is built, from the largest to the smallest. */
+    enum class CardTier(val rowHeight: Int, val photo: Int) {
+        /** Large photo next to the name, the two buttons below. */
+        FULL(206, 104),
+
+        /** Like [FULL] with a small photo. */
+        COMPACT(162, 64),
+
+        /** Narrow cards only: photo, name and the two buttons below each other. */
+        STACKED(200, 64),
+
+        /** Narrow cards only: the name above the two buttons, no photo. */
+        SLIM(110, 0),
+
+        /** One line: photo, name and the two buttons at the end. */
+        MINI(72, 52),
+    }
+
+    /** What the Call and WhatsApp buttons show. A button without label keeps its icon. */
+    enum class ButtonStyle { LABELS, CALL_LABEL, ICONS }
+
+    data class FamilyLayout(
+        val columns: Int,
+        val rows: Int,
+        val tier: CardTier,
+        val buttons: ButtonStyle,
+        /** The title is dropped when a card would not fit below it. */
+        val showTitle: Boolean = true,
+        /** A one-line card that is too narrow shows the name instead of the photo. */
+        val showPhoto: Boolean = true,
+    ) {
+        /** How many contacts are visible. */
+        fun shown(contacts: Int): Int = (rows * columns).coerceAtMost(contacts)
+    }
+
+    const val FAMILY_PADDING = 20
+    const val FAMILY_PADDING_NO_TITLE = 12
+    private const val FAMILY_TITLE = 48 // title + gap
+    private const val FAMILY_COLUMN_GAP = 16
+    private const val TWO_COLUMNS_MIN_WIDTH = 480
+    private const val FULL_MIN_CARD = 232 // large photo + a readable name
+    private const val MINI_PHOTO_MIN_CARD = 300 // below: slim cards; one line only without photo
+    private const val LABELS_MIN_CARD = 312 // both labels side by side below the name
+    private const val MINI_CALL_LABEL_MIN_CARD = 400
+    private const val MINI_LABELS_MIN_CARD = 520
 
     /**
-     * How many rows of two cards to show. Prefers the large cards; uses the compact ones
-     * when that shows more people. A height of 0 means "unknown" and shows everybody.
+     * Fits the family cards into a widget of [widthDp] x [heightDp]. Two columns unless the
+     * widget is narrow. Picks the largest card tier with which all [contacts] fit; if not even
+     * the smallest tier shows everybody, the title is dropped, and after that only the first
+     * contacts that fit are shown (never none). A size of 0 means "unknown": full cards for all.
      */
-    fun family(heightDp: Int, contacts: Int): FamilyLayout {
-        val needed = ((contacts + 1) / 2).coerceAtLeast(1)
-        if (heightDp <= 0) return FamilyLayout(needed, false)
-        fun fits(row: Int) = (heightDp - FAMILY_CHROME + ROW_GAP) / (row + ROW_GAP)
-        val full = fits(FAMILY_ROW)
-        if (full >= needed) return FamilyLayout(needed, false)
-        val compact = fits(FAMILY_ROW_COMPACT)
-        return when {
-            compact > full -> FamilyLayout(compact.coerceAtMost(needed), true)
-            full >= 1 -> FamilyLayout(full, false)
-            else -> FamilyLayout(1, true)
+    fun family(widthDp: Int, heightDp: Int, contacts: Int): FamilyLayout {
+        val count = contacts.coerceAtLeast(1)
+        val columns = if (count == 1 || widthDp in 1 until TWO_COLUMNS_MIN_WIDTH) 1 else 2
+        val needed = (count + columns - 1) / columns
+        var smallest: FamilyLayout? = null
+        for (showTitle in listOf(true, false)) {
+            val padding = if (showTitle) FAMILY_PADDING else FAMILY_PADDING_NO_TITLE
+            val cardWidth =
+                if (widthDp <= 0) Int.MAX_VALUE else (widthDp - 2 * padding - (columns - 1) * FAMILY_COLUMN_GAP) / columns
+            val available = heightDp - 2 * padding - if (showTitle) FAMILY_TITLE else 0
+            for (tier in tiers(cardWidth)) {
+                val fits = if (heightDp <= 0) needed else (available + ROW_GAP) / (tier.rowHeight + ROW_GAP)
+                val layout = FamilyLayout(
+                    columns = columns,
+                    rows = fits.coerceIn(1, needed),
+                    tier = tier,
+                    buttons = buttons(tier, cardWidth),
+                    showTitle = showTitle,
+                    showPhoto = tier != CardTier.SLIM && (tier != CardTier.MINI || cardWidth >= MINI_PHOTO_MIN_CARD),
+                )
+                if (fits >= needed) return layout
+                smallest = layout
+            }
+        }
+        return checkNotNull(smallest)
+    }
+
+    /** The tiers a card of [cardWidth] can use, largest first. */
+    private fun tiers(cardWidth: Int): List<CardTier> = when {
+        cardWidth >= MINI_PHOTO_MIN_CARD -> listOf(CardTier.FULL, CardTier.COMPACT, CardTier.MINI)
+        cardWidth >= FULL_MIN_CARD -> listOf(CardTier.FULL, CardTier.COMPACT, CardTier.SLIM, CardTier.MINI)
+        else -> listOf(CardTier.STACKED, CardTier.SLIM) // no room for a name next to a photo or to the buttons
+    }
+
+    private fun buttons(tier: CardTier, cardWidth: Int): ButtonStyle = when (tier) {
+        CardTier.FULL, CardTier.COMPACT, CardTier.STACKED, CardTier.SLIM ->
+            if (cardWidth >= LABELS_MIN_CARD) ButtonStyle.LABELS else ButtonStyle.ICONS
+        CardTier.MINI -> when {
+            cardWidth >= MINI_LABELS_MIN_CARD -> ButtonStyle.LABELS
+            cardWidth >= MINI_CALL_LABEL_MIN_CARD -> ButtonStyle.CALL_LABEL
+            else -> ButtonStyle.ICONS
         }
     }
 

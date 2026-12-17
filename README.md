@@ -5,9 +5,13 @@ Home-screen widgets for a senior's Android tablet (built for a Redmi Pad Pro, po
 | Widget | What it does |
 | --- | --- |
 | Say a name and call | Listens for a name and calls that person. Only the names of the family cards are accepted. |
-| My family | Cards for up to four contacts from the address book, each with a Call button (normal cellular call) and a WhatsApp button (opens the chat with that person). |
+| My family | Cards for up to eight contacts from the address book, each with a Call button (normal cellular call) and a WhatsApp button (opens the chat with that person). Resizable from 2 x 1 cells upwards: the cards shrink with the widget, down to a name with two icon buttons. |
 | Last messages | The latest WhatsApp messages, read from notifications through a notification listener. Tapping a row opens the chat. |
 | Get help | Opens a Google Meet link so a family member can help remotely. |
+
+| Feature | What it does |
+| --- | --- |
+| Large navigation buttons | An accessibility service draws two large buttons, Back and Home, over the small system navigation bar. It reads no screen content. |
 
 The UI ships in English and German.
 
@@ -24,9 +28,10 @@ The UI ships in English and German.
    - enable notification access (needed for the messages widget),
    - pick the family contacts and set the short names (these are the names the voice widget listens for),
    - enter the helper's name and the Google Meet link,
-   - add the four widgets to the home screen.
+   - add the four widgets to the home screen,
+   - for the large Back and Home buttons, switch on "Grandma's Helper – large navigation buttons" in the system's accessibility settings (works best with 3-button navigation).
 
-On Xiaomi devices, also allow autostart and disable battery restrictions for the app, otherwise the notification listener may be stopped in the background.
+On Xiaomi devices, also allow autostart and disable battery restrictions for the app, otherwise the notification listener and the navigation buttons may be stopped in the background.
 
 ## Build
 
