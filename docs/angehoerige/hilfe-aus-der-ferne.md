@@ -39,6 +39,17 @@ Mit TeamViewer Host erscheint das Tablet in deiner Geräteliste. Du verbindest d
 - Ist das Feld leer, nimmt die App die Nummer der Familienkarte, deren Kurzname dem „Namen der Hilfsperson“ entspricht.
 - Ist keine Nummer bekannt, öffnet die Taste den Google-Meet-Link, falls einer eingetragen ist.
 
+## Zusätzlich eine SMS schicken
+
+Mit dem Schalter „Der Hilfsperson zusätzlich eine SMS schicken“ bekommst du bei jedem Druck auf die Hilfe-Taste eine SMS, zum Beispiel „Oma hat auf dem Tablet ‚Hilfe holen‘ gedrückt.“ So siehst du es auch dann, wenn du den Anruf verpasst.
+
+- Den Text kannst du in den Einstellungen ändern.
+- Die SMS geht an dieselbe Nummer wie der Anruf.
+- Wird die Taste mehrmals hintereinander gedrückt, geht höchstens eine SMS pro Minute hinaus.
+
+Das Tablet braucht dafür eine SIM-Karte. Jede SMS kostet, was der Tarif dafür vorsieht.
+{: .note}
+
 ## Eine Sitzung führen
 
 1. Die Person am Tablet tippt auf die Hilfe-Taste. Dein Telefon klingelt.

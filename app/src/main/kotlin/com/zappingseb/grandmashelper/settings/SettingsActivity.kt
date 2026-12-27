@@ -340,6 +340,41 @@ class SettingsActivity : ComponentActivity() {
         }
     }
 
+    /** The text message the help button sends to the helper. */
+    @Composable
+    private fun HelpSmsRows() {
+        val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+            if (ok) change(settings.copy(helpSms = true))
+            else Toast.makeText(this, R.string.settings_help_sms_denied, Toast.LENGTH_LONG).show()
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                stringResource(R.string.settings_help_sms),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(
+                checked = settings.helpSms && granted(Manifest.permission.SEND_SMS),
+                onCheckedChange = { on ->
+                    when {
+                        !on -> change(settings.copy(helpSms = false))
+                        granted(Manifest.permission.SEND_SMS) -> change(settings.copy(helpSms = true))
+                        else -> request.launch(Manifest.permission.SEND_SMS)
+                    }
+                },
+            )
+        }
+        if (!settings.helpSms) return
+        OutlinedTextField(
+            value = settings.helpSmsText,
+            onValueChange = { change(settings.copy(helpSmsText = it)) },
+            label = { Text(stringResource(R.string.settings_help_sms_text)) },
+            placeholder = { Text(stringResource(R.string.help_sms_default)) },
+            supportingText = { Text(stringResource(R.string.settings_help_sms_hint)) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
     /** The remote-support app the help button opens instead of the Meet link. */
     @Composable
     private fun HelpAppRow() {
@@ -381,6 +416,7 @@ class SettingsActivity : ComponentActivity() {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             modifier = Modifier.fillMaxWidth(),
         )
+        HelpSmsRows()
         if (!choosing) return
         val apps = remember { installedApps() }
         AlertDialog(

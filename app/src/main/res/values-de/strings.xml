@@ -122,4 +122,11 @@
     <string name="settings_helper_phone_used">Die Hilfe-Taste ruft %1$s an</string>
     <string name="settings_helper_phone_missing">Keine Nummer: eine eintragen oder der Hilfsperson den Namen einer Familienkarte geben</string>
     <string name="settings_help_app_call">Nur die Hilfsperson anrufen (sie verbindet sich selbst, z. B. TeamViewer Host)</string>
+    <string name="help_sms_default">Oma hat auf dem Tablet „Hilfe holen“ gedrückt.</string>
+    <string name="settings_help_sms">Der Hilfsperson zusätzlich eine SMS schicken</string>
+    <string name="settings_help_sms_text">Text der Nachricht (optional)</string>
+    <string name="settings_help_sms_hint">Geht an die Telefonnummer der Hilfsperson, höchstens einmal pro Minute. Braucht eine SIM-Karte; es gilt der SMS-Preis des Tarifs.</string>
+    <string name="settings_help_sms_denied">Ohne die SMS-Berechtigung kann keine Nachricht gesendet werden</string>
+    <string name="toast_help_sms_sent">Eine Nachricht wurde an die Hilfsperson geschickt</string>
+    <string name="toast_help_sms_failed">Die Nachricht an die Hilfsperson konnte nicht gesendet werden</string>
 </resources>

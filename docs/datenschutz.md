@@ -11,6 +11,7 @@ lead: Die App arbeitet auf dem Tablet. Sie hat keine Berechtigung, selbst ins In
 | Ausgewählte Kontakte (Name, Nummer, Foto) | Familienkarten, Anrufe, WhatsApp | Auf dem Tablet |
 | WhatsApp-Benachrichtigungen (Absender, Text, Uhrzeit) | Liste „Letzte Nachrichten“ | Auf dem Tablet |
 | Mikrofon während eines Sprachanrufs | Den gesagten Namen erkennen | Siehe unten |
+| SMS-Versand (nur wenn eingeschaltet) | Der Hilfsperson melden, dass die Hilfe-Taste gedrückt wurde | Die SMS geht über den Mobilfunkanbieter an die eingetragene Nummer |
 
 ## Was die App nicht tut
 

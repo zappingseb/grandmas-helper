@@ -7,11 +7,14 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.telephony.SmsManager
 import android.util.Log
 import android.widget.Toast
 import com.zappingseb.grandmashelper.R
+import com.zappingseb.grandmashelper.core.HelpSms
 import com.zappingseb.grandmashelper.core.HelpTarget
 import com.zappingseb.grandmashelper.core.HelperPhone
 import com.zappingseb.grandmashelper.core.NotificationFilter
@@ -27,6 +30,8 @@ object Launchers {
 
     /** Time for the call screen to appear before the remote-support app is put in front of it. */
     private const val HELP_APP_DELAY_MS = 4000L
+    private const val STATE_PREFS = "help_state"
+    private const val KEY_LAST_SMS = "lastSmsAt"
 
     fun isInstalled(context: Context, packageName: String): Boolean = try {
         context.packageManager.getPackageInfo(packageName, 0)
@@ -103,13 +108,48 @@ object Launchers {
 
     /** Opens the remote-support app or the helper's Google Meet link, or the settings when none is set. */
     fun openHelp(context: Context, settings: Settings) {
-        when (val target = helpTarget(context, settings)) {
+        val target = helpTarget(context, settings)
+        if (target != HelpTarget.None) sendHelpSms(context, settings)
+        when (target) {
             is HelpTarget.App -> callThenOpenApp(context, settings, target.packageName)
             is HelpTarget.Meet -> openMeet(context, target.link)
             is HelpTarget.Call -> call(context, target.number)
             HelpTarget.None -> openSettings(context)
         }
     }
+
+    /**
+     * Tells the helper by text message that the help button was pressed. It is sent in the
+     * background, so it also arrives when the call is not answered.
+     */
+    private fun sendHelpSms(context: Context, settings: Settings) {
+        val number = helperNumber(settings)
+        val state = context.getSharedPreferences(STATE_PREFS, Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        if (!HelpSms.shouldSend(settings.helpSms, number, now, state.getLong(KEY_LAST_SMS, 0L))) return
+        if (number == null) return
+        if (context.checkSelfPermission(Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
+            Log.w(TAG, "No permission to send the help message")
+            Toast.makeText(context, R.string.toast_help_sms_failed, Toast.LENGTH_LONG).show()
+            return
+        }
+        val text = HelpSms.text(settings.helpSmsText, context.getString(R.string.help_sms_default))
+        try {
+            val sms = smsManager(context) ?: throw IllegalStateException("no SMS service")
+            sms.sendMultipartTextMessage(number, null, sms.divideMessage(text), null, null)
+            state.edit().putLong(KEY_LAST_SMS, now).apply()
+            Toast.makeText(context, R.string.toast_help_sms_sent, Toast.LENGTH_LONG).show()
+        } catch (e: RuntimeException) {
+            // No SIM, no telephony, or the system refused: the call and the app still start.
+            Log.w(TAG, "The help message was not sent", e)
+            Toast.makeText(context, R.string.toast_help_sms_failed, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    @Suppress("DEPRECATION") // SmsManager.getDefault() is the only way before Android 12
+    private fun smsManager(context: Context): SmsManager? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) context.getSystemService(SmsManager::class.java)
+        else SmsManager.getDefault()
 
     /** The number the help button calls first, `null` when that is switched off or no number is known. */
     fun helpCallNumber(settings: Settings): String? = if (settings.helpCall) helperNumber(settings) else null
